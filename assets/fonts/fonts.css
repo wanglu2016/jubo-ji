@@ -1,0 +1,24 @@
+/* 由 tools/subset_fonts.py 生成：思源字体按页面用字裁剪，SIL OFL 1.1 */
+@font-face {
+  font-family: "Jubo Serif";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("jubo-serif-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jubo Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("jubo-sans-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jubo Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("jubo-sans-500.woff2") format("woff2");
+}

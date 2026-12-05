@@ -1,0 +1,85 @@
+{
+  "id": "alphabet",
+  "rank": 3,
+  "name": "Alphabet（谷歌）",
+  "name_en": "Alphabet",
+  "ticker": "GOOGL",
+  "country": "美国",
+  "hq": "加州山景城",
+  "founded": 1998,
+  "sector": "科技平台",
+  "listed": true,
+  "mcap": 3537,
+  "mcap_note": "上市市值",
+  "archetype": "搜索广告 + 云 + 全栈 AI",
+  "tagline": "用免费搜索聚合全世界的「意图」，用竞价广告变现，再把基础设施延伸成云与 AI。",
+  "merged_peers": [],
+  "eras": [
+    {
+      "from": 1998, "to": 2003,
+      "title": "更好的搜索",
+      "model": "PageRank 搜索引擎，早期靠向门户网站授权搜索技术；2000 年推出 AdWords。",
+      "engine": "搜索授权 → 关键词广告",
+      "moat": "搜索质量的技术领先。",
+      "moat_score": 2,
+      "events": ["1998 成立", "2000 AdWords", "2002 按点击付费竞价"]
+    },
+    {
+      "from": 2004, "to": 2014,
+      "title": "广告机器",
+      "model": "搜索 + AdSense 联盟广告：用户免费，广告主竞价；收购 YouTube、Android、DoubleClick，抢占入口。",
+      "engine": "搜索广告（营收八成以上）",
+      "moat": "数据网络效应（搜索越多 → 结果和广告匹配越好）、广告主生态、Android 与 Chrome 入口。",
+      "moat_score": 5,
+      "events": ["2004 上市、Gmail", "2005 收购 Android", "2006 收购 YouTube", "2008 Chrome、首款 Android 手机"]
+    },
+    {
+      "from": 2015, "to": 2022,
+      "title": "Alphabet 与多元下注",
+      "model": "重组为 Alphabet：谷歌继续印钞，Waymo 等「其他下注」长期亏损投资；云计算开始追赶；YouTube 增加订阅。",
+      "engine": "搜索、YouTube 广告、亏损中的云",
+      "moat": "移动端默认搜索地位（每年向苹果等支付巨额流量获取成本）。",
+      "moat_score": 5,
+      "events": ["2015 成立 Alphabet", "2016 发布 TPU", "2017 Transformer 论文", "2020 美国司法部起诉搜索垄断"]
+    },
+    {
+      "from": 2023, "to": null,
+      "title": "AI 反击",
+      "model": "ChatGPT 冲击后合并 DeepMind 推出 Gemini，在搜索中加入 AI 概览与 AI 模式；自研 TPU + Gemini + 云形成从芯片到应用的全栈。",
+      "engine": "搜索约 56%、云约 15%（增速约 48%）、YouTube 广告约 10%",
+      "moat": "全栈 AI（TPU 降低算力成本）、数十亿用户的分发渠道、数据。",
+      "moat_score": 5,
+      "events": ["2023 Bard → Gemini", "2024 反垄断一审被认定垄断搜索", "2025 救济判决未要求剥离 Chrome", "2025 营收首破 4000 亿美元"]
+    }
+  ],
+  "now": {
+    "summary": "2025 年营收 4028 亿美元、净利 1322 亿美元。谷歌云第四季度营收 177 亿美元，同比增长 48%，经营利润率约 30%，积压订单 2400 亿美元。",
+    "segments": { "label": "2025 年收入结构（%）", "items": [["搜索及其他", 56], ["谷歌云", 15], ["订阅、平台与设备", 12], ["YouTube 广告", 10], ["广告联盟", 7]] },
+    "regions": { "label": "地区结构（%，近似）", "items": [["美国", 49], ["欧洲中东非", 29], ["亚太", 16], ["美洲其他", 6]] },
+    "moats": [
+      { "type": "数据", "label": "搜索数据网络效应", "score": 4, "trend": "down" },
+      { "type": "生态平台", "label": "Android、Chrome 与默认协议", "score": 4, "trend": "down" },
+      { "type": "专利与技术", "label": "全栈 AI 与 TPU 成本优势", "score": 5, "trend": "up" },
+      { "type": "成本与规模", "label": "云与数据中心规模", "score": 4, "trend": "up" },
+      { "type": "网络效应", "label": "YouTube 创作者生态", "score": 5, "trend": "flat" }
+    ]
+  },
+  "fin": {
+    "basis": "自然年；十亿美元",
+    "years": [2005, 2010, 2015, 2020, 2025],
+    "revenue": [6.1, 29.3, 75.0, 182.5, 402.8],
+    "net": [1.5, 8.5, 16.3, 40.3, 132.2],
+    "latest": null,
+    "note": ""
+  },
+  "future": {
+    "thesis": "谷歌站在「AI 会不会颠覆搜索」这个问题的正中央：它既是被颠覆者，也是最强的 AI 玩家之一。关键看 AI 回答能否像搜索结果页一样承载广告，以及云和 TPU 能否成为第二利润引擎。",
+    "bull": "AI 模式的变现效率不低于传统搜索；Gemini 成为头部模型；TPU 对外销售让云成为「第二个 AWS」；Waymo 规模化。",
+    "base": "搜索份额缓慢流失但总量仍增长，云和 YouTube 贡献主要增量，折旧上升小幅压低利润率。",
+    "bear": "用户习惯转向聊天助手，搜索广告查询量下降；反垄断救济削弱默认地位；推理成本侵蚀搜索的高毛利。",
+    "watch": ["付费点击量与单次点击价格", "AI 概览 / AI 模式中的广告加载率", "云收入增速与积压订单", "资本开支 / 营收", "反垄断上诉结果", "Gemini 月活"],
+    "next_model": "「意图聚合 → 代理执行」：从展示链接收广告费，转向替用户完成任务、按交易或效果收费。"
+  },
+  "patterns": ["network", "platform", "infra", "capex"],
+  "sources": ["Alphabet 10-K", "Alphabet 2025 年第四季度财报（2026-02）"]
+}

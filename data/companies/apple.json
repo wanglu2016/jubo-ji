@@ -1,0 +1,94 @@
+{
+  "id": "apple",
+  "rank": 1,
+  "name": "苹果",
+  "name_en": "Apple",
+  "ticker": "AAPL",
+  "country": "美国",
+  "hq": "加州库比蒂诺",
+  "founded": 1976,
+  "sector": "科技平台",
+  "listed": true,
+  "mcap": 5040,
+  "mcap_note": "上市市值",
+  "archetype": "高端硬件 + 生态服务",
+  "tagline": "以高端硬件为入口，对二十多亿台设备上的交易与服务收「过路费」。",
+  "merged_peers": [],
+  "eras": [
+    {
+      "from": 1976, "to": 1996,
+      "title": "个人电脑先驱",
+      "model": "设计并销售软硬一体的整机（Apple II、Macintosh），毛利高但体系封闭。",
+      "engine": "电脑整机销售",
+      "moat": "图形界面与品牌在教育、创意人群中的忠诚度；但封闭体系输给了 Wintel 开放标准的规模。",
+      "moat_score": 2,
+      "events": ["1977 Apple II", "1984 Macintosh", "1985 乔布斯离开", "1996 濒临破产"]
+    },
+    {
+      "from": 1997, "to": 2006,
+      "title": "复兴与数字中枢",
+      "model": "乔布斯回归后砍掉大部分产品线；iPod + iTunes 第一次把硬件与内容商店打通：硬件赚钱，商店锁住用户。",
+      "engine": "Mac 与 iPod",
+      "moat": "工业设计、iTunes 曲库与使用习惯。",
+      "moat_score": 3,
+      "events": ["1997 乔布斯回归，微软注资", "2001 iPod、首家直营店", "2003 iTunes Store"]
+    },
+    {
+      "from": 2007, "to": 2015,
+      "title": "iPhone 超级周期",
+      "model": "智能手机 + App Store 双边平台：高端硬件获取约四成毛利，同时对应用内交易抽成 30%。",
+      "engine": "iPhone（营收占比一度超过 60%）",
+      "moat": "iOS 生态与开发者网络效应、品牌溢价、对供应链的控制。",
+      "moat_score": 5,
+      "events": ["2007 iPhone", "2008 App Store", "2010 iPad", "2014 Apple Pay"]
+    },
+    {
+      "from": 2016, "to": 2025,
+      "title": "装机量变现",
+      "model": "硬件出货见顶后，转向对 20 多亿活跃设备收服务费：App Store 佣金、谷歌默认搜索分成、iCloud、音乐与视频订阅、AppleCare；自研 M 系列芯片取代英特尔。",
+      "engine": "iPhone 约五成 + 服务约四分之一（服务毛利率约 75%）",
+      "moat": "转换成本（iMessage、iCloud、数据迁移）、设备基数、自研芯片。",
+      "moat_score": 5,
+      "events": ["2016 提出服务战略", "2019 Apple TV+ 等订阅", "2020 M1 芯片", "2023 活跃设备超 20 亿", "2024 Apple Intelligence"]
+    },
+    {
+      "from": 2026, "to": null,
+      "title": "AI 时代的守门人？",
+      "model": "约翰·特努斯接任 CEO；AI 功能带动换机，FY2026 iPhone 收入增长约 21%；在端侧 AI 之外引入外部大模型增强 Siri。",
+      "engine": "iPhone 53% + 服务 26%",
+      "moat": "仍掌握硬件与操作系统入口，但应用商店佣金、默认搜索分成在欧美持续受监管挤压。",
+      "moat_score": 4,
+      "events": ["FY2026 营收 4788 亿美元、净利 1322 亿美元，均创纪录"]
+    }
+  ],
+  "now": {
+    "summary": "FY2026（截至 2026 年 9 月）营收 4788 亿美元、净利 1322 亿美元，均创纪录。iPhone 收入 2541 亿美元，服务收入 1233 亿美元。整体毛利率约 47–48%，服务毛利率约 75%，贡献了约四成毛利。",
+    "segments": { "label": "FY2026 收入结构（%）", "items": [["iPhone", 53], ["服务", 26], ["Mac", 8], ["可穿戴与家居", 7], ["iPad", 6]] },
+    "regions": { "label": "FY2025 地区结构（%）", "items": [["美洲", 43], ["欧洲", 27], ["大中华区", 15], ["亚太其他", 8], ["日本", 7]] },
+    "moats": [
+      { "type": "转换成本", "label": "生态锁定（iCloud、iMessage、配件）", "score": 5, "trend": "flat" },
+      { "type": "品牌", "label": "高端品牌与定价权", "score": 5, "trend": "flat" },
+      { "type": "生态平台", "label": "App Store 与默认入口", "score": 4, "trend": "down" },
+      { "type": "专利与技术", "label": "自研芯片与软硬整合", "score": 4, "trend": "up" },
+      { "type": "成本与规模", "label": "供应链规模", "score": 4, "trend": "down" }
+    ]
+  },
+  "fin": {
+    "basis": "财年截至 9 月；十亿美元",
+    "years": [2005, 2010, 2015, 2020, 2025],
+    "revenue": [13.9, 65.2, 233.7, 274.5, 416.2],
+    "net": [1.3, 14.0, 53.4, 57.4, 112.0],
+    "latest": { "label": "FY26", "revenue": 478.8, "net": 132.2 },
+    "note": ""
+  },
+  "future": {
+    "thesis": "苹果的本质是「控制用户入口、对入口上的交易收税」。未来十年最大的变量是 AI 会不会改变入口：如果 AI 助手跑在苹果的硬件和系统上，苹果继续收税；如果入口转移到云端 AI 或新的硬件形态，护城河就会被绕开。",
+    "bull": "AI 带来持续换机周期，端侧与隐私 AI 形成差异化；服务（含 AI 订阅、支付）占比升至三成以上；眼镜、家居等新品类接力。",
+    "base": "iPhone 低个位数增长，服务约 10% 增长，回购支撑每股收益；监管逐步压低佣金率，但被规模抵消。",
+    "bear": "默认搜索付费被进一步限制、各国强制开放侧载，同时 AI 入口被第三方占据，iPhone 沦为「好用的硬件」，估值向硬件公司回归。",
+    "watch": ["服务收入增速与占比", "谷歌搜索分成相关的反垄断进展", "iPhone 换机周期与大中华区份额", "App Store 实际佣金率", "端侧 AI 功能的使用率", "新品类是否突破百亿美元收入"],
+    "next_model": "「AI 终端 + 订阅」：硬件成为个人 AI 代理的载体，按月收取 AI 与服务订阅。"
+  },
+  "patterns": ["platform", "subscription", "second", "integration"],
+  "sources": ["Apple 10-K（FY2005–FY2025）", "Apple FY2026 第四季度财报（2026-11）"]
+}

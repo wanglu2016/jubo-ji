@@ -1,0 +1,84 @@
+{
+  "id": "broadcom",
+  "rank": 10,
+  "name": "博通",
+  "name_en": "Broadcom",
+  "ticker": "AVGO",
+  "country": "美国",
+  "hq": "加州帕洛阿尔托",
+  "founded": 1961,
+  "sector": "半导体",
+  "listed": true,
+  "mcap": 1642,
+  "mcap_note": "上市市值",
+  "archetype": "并购整合 + 定制 AI 芯片",
+  "tagline": "并购高壁垒的细分芯片与关键基础软件，靠定价权和成本纪律榨取现金流。",
+  "merged_peers": [],
+  "eras": [
+    {
+      "from": 1961, "to": 2005,
+      "title": "惠普的半导体部门",
+      "model": "惠普（1961）→ 安捷伦（1999）旗下的光电与射频器件部门。",
+      "engine": "器件销售",
+      "moat": "技术积累。",
+      "moat_score": 2,
+      "events": ["1961 HP Associates", "1999 安捷伦分拆", "2005 KKR 与银湖收购成立 Avago"]
+    },
+    {
+      "from": 2006, "to": 2015,
+      "title": "Avago 并购机器",
+      "model": "陈福阳主导：收购细分龙头芯片公司，砍掉非核心业务与研发，提价，专注现金流。",
+      "engine": "射频（苹果）、网络、存储芯片",
+      "moat": "细分市场的事实垄断（如 FBAR 滤波器）。",
+      "moat_score": 3,
+      "events": ["2009 上市", "2014 收购 LSI", "2016 以 370 亿美元收购博通并沿用其名"]
+    },
+    {
+      "from": 2016, "to": 2022,
+      "title": "芯片 + 软件",
+      "model": "扩张到基础设施软件（CA、赛门铁克企业安全），软件订阅现金流稳定；收购高通被阻。",
+      "engine": "网络交换芯片、无线、软件",
+      "moat": "关键客户依赖（苹果、云厂商）、软件锁定。",
+      "moat_score": 4,
+      "events": ["2018 收购高通被美国政府阻止", "2018 收购 CA", "2019 收购赛门铁克企业业务"]
+    },
+    {
+      "from": 2023, "to": null,
+      "title": "AI 定制芯片 + VMware",
+      "model": "690 亿美元收购 VMware 并强推订阅化涨价；为谷歌（TPU）、Meta、OpenAI、Anthropic 等设计定制 AI 加速器（XPU）与以太网交换芯片。",
+      "engine": "AI 半导体（FY2025 约 200 亿美元，+65%）、基础设施软件（42%）",
+      "moat": "定制芯片设计能力与 SerDes、网络 IP；VMware 的企业锁定。",
+      "moat_score": 5,
+      "events": ["2023 完成收购 VMware", "2024 市值破万亿美元", "FY2025 营收 639 亿美元，AI 积压订单 730 亿美元"]
+    }
+  ],
+  "now": {
+    "summary": "FY2025（截至 2025 年 11 月）营收 639 亿美元（+24%）、净利 231 亿美元；AI 半导体收入约 200 亿美元；调整后 EBITDA 率 67%，自由现金流 269 亿美元。FY2026 AI 收入继续成倍增长。",
+    "segments": { "label": "FY2025 收入结构（%）", "items": [["半导体", 58], ["基础设施软件", 42]] },
+    "regions": null,
+    "moats": [
+      { "type": "专利与技术", "label": "定制芯片设计与 SerDes IP", "score": 5, "trend": "up" },
+      { "type": "专利与技术", "label": "以太网交换芯片", "score": 5, "trend": "up" },
+      { "type": "转换成本", "label": "VMware 企业锁定", "score": 4, "trend": "down" },
+      { "type": "成本与规模", "label": "并购整合与成本纪律", "score": 5, "trend": "flat" }
+    ]
+  },
+  "fin": {
+    "basis": "财年截至 10/11 月；2010 年为 Avago；十亿美元",
+    "years": [2010, 2015, 2020, 2025],
+    "revenue": [2.1, 6.8, 23.9, 63.9],
+    "net": [0.42, 1.36, 2.96, 23.1],
+    "latest": null,
+    "note": ""
+  },
+  "future": {
+    "thesis": "博通是「英伟达的反面」：不卖通用 GPU，而是帮大客户造自己的芯片。AI 越走向推理和成本优化，定制芯片份额越大。另一半是 VMware 式的软件收费机器——利润很高，但涨价也在推动客户迁移。",
+    "bull": "定制 XPU 成为 AI 推理主流，博通拿下多家前沿实验室和云厂商；以太网取代 InfiniBand；软件保持高利润。",
+    "base": "AI 收入高速增长但客户集中，非 AI 芯片平稳，软件低双位数增长。",
+    "bear": "大客户把设计环节收回自研或转向其他设计服务商，单一客户流失冲击巨大；VMware 客户加速迁移。",
+    "watch": ["AI 半导体收入与积压订单", "前五大客户集中度", "VMware 续约率", "系统级产品对毛利率的稀释", "新增 XPU 客户"],
+    "next_model": "「AI 基础设施设计院」：按项目为巨头设计芯片与网络，同时向企业收取基础软件订阅。"
+  },
+  "patterns": ["capital", "integration", "subscription"],
+  "sources": ["Broadcom 10-K", "Broadcom FY2025 第四季度财报（2025-12）"]
+}

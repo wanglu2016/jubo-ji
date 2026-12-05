@@ -1,0 +1,94 @@
+{
+  "id": "microsoft",
+  "rank": 4,
+  "name": "微软",
+  "name_en": "Microsoft",
+  "ticker": "MSFT",
+  "country": "美国",
+  "hq": "华盛顿州雷德蒙德",
+  "founded": 1975,
+  "sector": "科技平台",
+  "listed": true,
+  "mcap": 3468,
+  "mcap_note": "上市市值",
+  "archetype": "企业云 + 生产力订阅",
+  "tagline": "从卖软件许可证到卖云与 AI 订阅，始终握着企业 IT 的标准。",
+  "merged_peers": [],
+  "eras": [
+    {
+      "from": 1975, "to": 1994,
+      "title": "软件授权",
+      "model": "为 IBM PC 提供 MS-DOS 并坚持非独占授权，按每台电脑向整机厂收许可费。",
+      "engine": "DOS / Windows 授权",
+      "moat": "操作系统标准 + 开发者应用生态（「应用壁垒」）。",
+      "moat_score": 4,
+      "events": ["1975 成立", "1981 MS-DOS", "1985 Windows", "1986 上市"]
+    },
+    {
+      "from": 1995, "to": 2007,
+      "title": "Wintel 垄断",
+      "model": "Windows + Office 双垄断，毛利率 80% 以上；Windows Server、SQL Server 切入企业机房。",
+      "engine": "Windows、Office",
+      "moat": "网络效应与转换成本（文件格式、用户技能）、整机预装。",
+      "moat_score": 5,
+      "events": ["1995 Windows 95", "1998 美国反垄断诉讼", "2001 和解、Xbox"]
+    },
+    {
+      "from": 2008, "to": 2013,
+      "title": "错失移动",
+      "model": "PC 见顶，手机与搜索失利（Windows Phone、诺基亚收购后减值）；企业业务仍稳。",
+      "engine": "Windows、Office、服务器",
+      "moat": "企业锁定依旧，但消费端入口丢失。",
+      "moat_score": 4,
+      "events": ["2008 Azure 发布", "2011 收购 Skype", "2013 收购诺基亚手机（2015 年减值 76 亿美元）"]
+    },
+    {
+      "from": 2014, "to": 2022,
+      "title": "纳德拉的云转型",
+      "model": "「移动优先、云优先」：Office 改为 Microsoft 365 订阅，Azure 成为全球第二大云；收购 LinkedIn、GitHub；拥抱开源与跨平台。",
+      "engine": "智能云、Microsoft 365",
+      "moat": "企业客户关系 + 订阅转换成本 + 混合云。",
+      "moat_score": 5,
+      "events": ["2014 纳德拉任 CEO", "2016 收购 LinkedIn", "2018 收购 GitHub", "2019 投资 OpenAI", "2023 完成收购动视暴雪"]
+    },
+    {
+      "from": 2023, "to": null,
+      "title": "AI 平台",
+      "model": "借与 OpenAI 的合作在 Azure 上提供前沿模型，Copilot 按席位加价；2025 年 OpenAI 重组后合作由独家变为非独家，同时引入 Anthropic 等多家模型。",
+      "engine": "Azure（FY2026 首破 1000 亿美元）、Microsoft 365",
+      "moat": "企业分发 + 云规模 + 多模型。",
+      "moat_score": 5,
+      "events": ["2023 Microsoft 365 Copilot", "2025 OpenAI 重组，微软持股约 27%", "FY2026 Copilot 付费席位超 3000 万"]
+    }
+  ],
+  "now": {
+    "summary": "FY2026（截至 2026 年 6 月）营收 3318 亿美元，增长 18%；净利 1337 亿美元。微软云收入超过 2140 亿美元，Azure 年收入首次突破 1000 亿美元，第四季度增速 43%。",
+    "segments": { "label": "FY2025 分部结构（%）", "items": [["生产力与业务流程", 43], ["智能云", 38], ["个人计算", 19]] },
+    "regions": { "label": "地区结构（%，近似）", "items": [["美国", 51], ["美国以外", 49]] },
+    "moats": [
+      { "type": "转换成本", "label": "订阅与企业流程锁定", "score": 5, "trend": "flat" },
+      { "type": "品牌", "label": "企业客户关系与分发", "score": 5, "trend": "flat" },
+      { "type": "成本与规模", "label": "全球云数据中心", "score": 5, "trend": "up" },
+      { "type": "生态平台", "label": "开发者生态（GitHub、VS Code）", "score": 5, "trend": "up" },
+      { "type": "专利与技术", "label": "前沿模型渠道", "score": 4, "trend": "flat" }
+    ]
+  },
+  "fin": {
+    "basis": "财年截至 6 月；十亿美元",
+    "years": [2005, 2010, 2015, 2020, 2025],
+    "revenue": [39.8, 62.5, 93.6, 143.0, 281.7],
+    "net": [12.3, 18.8, 12.2, 44.3, 101.8],
+    "latest": { "label": "FY26", "revenue": 331.8, "net": 133.7 },
+    "note": "2015 年净利含诺基亚手机业务减值。"
+  },
+  "future": {
+    "thesis": "微软擅长「把别人的创新装进企业的采购单」。AI 时代它押注两点：Azure 作为算力与模型的分销平台，Copilot 作为每个白领席位上的加价项。风险在于巨额资本开支的回报，以及 AI 代理会不会减少「按人头收费」的席位数。",
+    "bull": "Copilot 与代理成为企业标配，按席位 + 按用量双重收费；Azure 份额继续提升；资本开支回报率维持高位。",
+    "base": "云保持 20–30% 增长，Copilot 渗透稳步提升，折旧上升使利润率小幅下降。",
+    "bear": "AI 代理大量替代白领岗位，按席位计费的 Microsoft 365 基数萎缩；算力过剩导致云价格战；与 OpenAI 合作的红利消退。",
+    "watch": ["Azure 增速与产能约束", "Copilot 付费席位与单价", "资本开支 / 经营现金流", "商业剩余履约义务（RPO）", "来自前沿模型公司的收入占比"],
+    "next_model": "「按成果计费的 AI 劳动力平台」：从按席位收订阅，转向按代理完成的工作量收费。"
+  },
+  "patterns": ["subscription", "platform", "infra", "capex", "second"],
+  "sources": ["Microsoft 10-K", "Microsoft FY2026 第四季度财报（2026-07）"]
+}

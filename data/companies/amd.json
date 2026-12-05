@@ -1,0 +1,84 @@
+{
+  "id": "amd",
+  "rank": 20,
+  "name": "AMD",
+  "name_en": "Advanced Micro Devices",
+  "ticker": "AMD",
+  "country": "美国",
+  "hq": "加州圣克拉拉",
+  "founded": 1969,
+  "sector": "半导体",
+  "listed": true,
+  "mcap": 812,
+  "mcap_note": "上市市值",
+  "archetype": "无晶圆厂 CPU / GPU 挑战者",
+  "tagline": "从濒临破产的「二号选手」，变成 x86 与 AI 加速器两条战线上的挑战者。",
+  "merged_peers": [],
+  "eras": [
+    {
+      "from": 1969, "to": 2005,
+      "title": "英特尔的第二供应商",
+      "model": "最初以英特尔 x86 授权的「第二来源」身份进入 CPU，后自主设计；拥有自己的晶圆厂。",
+      "engine": "CPU",
+      "moat": "x86 交叉授权。",
+      "moat_score": 2,
+      "events": ["1969 成立", "1982 获得 x86 第二来源授权", "2003 Opteron 64 位服务器芯片"]
+    },
+    {
+      "from": 2006, "to": 2013,
+      "title": "衰落",
+      "model": "54 亿美元收购 ATI 进入 GPU，但 CPU 架构失利；2009 年剥离晶圆厂成立格芯，转为无晶圆厂。",
+      "engine": "CPU + GPU",
+      "moat": "只剩 x86 授权与游戏主机订单。",
+      "moat_score": 1,
+      "events": ["2006 收购 ATI", "2009 分拆格芯", "2012–2014 连续亏损、濒临破产"]
+    },
+    {
+      "from": 2014, "to": 2022,
+      "title": "苏姿丰复兴",
+      "model": "苏姿丰出任 CEO，聚焦高性能计算：Zen 架构 + 台积电先进制程 + 小芯片（Chiplet）设计，夺回服务器与 PC 份额；收购赛灵思。",
+      "engine": "EPYC 服务器 CPU、Ryzen",
+      "moat": "Chiplet 设计、台积电合作、x86 双寡头。",
+      "moat_score": 4,
+      "events": ["2014 苏姿丰上任", "2017 Zen 架构发布", "2022 完成收购赛灵思，市值首次超过英特尔"]
+    },
+    {
+      "from": 2023, "to": null,
+      "title": "AI GPU 第二极",
+      "model": "Instinct MI300 / MI350 / MI400 系列追赶英伟达，ROCm 开源软件；与 OpenAI 签订 6 吉瓦 GPU 供应协议并授予认股权证；收购 ZT Systems 补齐整机柜能力。",
+      "engine": "数据中心（EPYC + Instinct）",
+      "moat": "「英伟达之外的选择」、CPU + GPU 组合。",
+      "moat_score": 3,
+      "events": ["2023 MI300", "2025 与 OpenAI 签约", "2025 营收 346 亿美元", "2026 MI400 与 Helios 机柜"]
+    }
+  ],
+  "now": {
+    "summary": "2025 年营收 346 亿美元（+34%）、净利 43 亿美元；数据中心 166 亿美元，客户端与游戏 146 亿美元，嵌入式 35 亿美元。2026 年数据中心 AI GPU 出货大增。",
+    "segments": { "label": "2025 年收入结构（%）", "items": [["数据中心", 48], ["客户端与游戏", 42], ["嵌入式", 10]] },
+    "regions": null,
+    "moats": [
+      { "type": "资源与牌照", "label": "x86 双寡头授权", "score": 4, "trend": "up" },
+      { "type": "专利与技术", "label": "Chiplet 设计能力", "score": 4, "trend": "flat" },
+      { "type": "生态平台", "label": "AI 软件生态（ROCm）", "score": 2, "trend": "up" },
+      { "type": "转换成本", "label": "大客户合作（OpenAI、云厂商）", "score": 3, "trend": "up" }
+    ]
+  },
+  "fin": {
+    "basis": "自然年；十亿美元",
+    "years": [2005, 2010, 2015, 2020, 2025],
+    "revenue": [5.8, 6.5, 4.0, 9.8, 34.6],
+    "net": [0.17, 0.47, -0.66, 2.5, 4.3],
+    "latest": null,
+    "note": "2020 年净利含一次性税收收益。"
+  },
+  "future": {
+    "thesis": "AMD 的商业模式是「做市场需要的第二选择」。在 CPU 市场它已从第二变成并驾齐驱；在 AI GPU 市场，大客户出于议价和供应安全，天然需要英伟达之外的选择——这是 AMD 的结构性机会。",
+    "bull": "MI400 系列获得多家超大客户，AI GPU 份额升至 10–20%；服务器 CPU 份额过半。",
+    "base": "AI GPU 稳步增长，份额在个位数到低双位数；CPU 份额持续提升。",
+    "bear": "英伟达降价或加速迭代压制；定制 ASIC 挤压第二名空间；ROCm 生态始终不成熟。",
+    "watch": ["数据中心 GPU 收入", "服务器 CPU 份额", "毛利率", "OpenAI 等大客户部署进度", "ROCm 开发者采用"],
+    "next_model": "「开放 AI 基础设施平台」：CPU + GPU + 网络 + 开源软件的整机方案。"
+  },
+  "patterns": ["integration", "second"],
+  "sources": ["AMD 10-K", "AMD 2025 年第四季度财报（2026-02）"]
+}

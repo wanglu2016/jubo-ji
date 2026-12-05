@@ -10,6 +10,7 @@
   var REPO = "https://github.com/wanglu2016/jubo-ji";
   var SHORT = { alphabet: "谷歌", berkshire: "伯克希尔", samsung: "三星", micron: "美光", exxon: "埃克森美孚", cocacola: "可口可乐", jnj: "强生", tsmc: "台积电" };
   var app = document.getElementById("app");
+  var redraw = null; // 当前页面在窗口宽度变化时的重绘函数
   var tip = document.getElementById("tip");
 
   /* ---------- 工具 ---------- */
@@ -153,6 +154,9 @@
       '<div class="table-box"><table class="grid" id="tbl"></table></div>' +
       '<p class="note">市值为上市公司 ' + esc(META.snapshot_label) + ' 的市值；斜纹条表示未上市公司的估算值。「最新营收」取最近一个完整财年，Anthropic 为 2026 年上半年。</p></section>' +
       '<section class="section"><div class="section-head"><h2>二十多年前的巨头去哪了</h2><p>回看历史，是预测未来最便宜的方法。</p></div>' + historyHTML() + "</section>" +
+      '<section class="section"><div class="section-head"><h2>往后看</h2><p>用同样的思路，推演 15 年后的榜单。</p></div><div class="ahead">' +
+      '<a href="#/outlook"><b>15 年后谁还在前 30？</b><span>用「缓冲垫」算出每家公司保住名次至少需要的增速，再按商业模式分四档判断。</span></a>' +
+      '<a href="#/china"><b>中国 15 强：现在与 15 年后</b><span>谁大概率留下、谁会退出、谁会新进入，以及背后的四个结构性力量。</span></a></div></section>' +
       '<section class="section"><div class="section-head"><h2>从三十家公司里看到的规律</h2><p>商业模式的变迁并不随机，下面这些路径反复出现。</p></div>' + patternTeaser() + "</section>" +
       "</div>";
     app.innerHTML = html;
@@ -481,7 +485,7 @@
   /* ---------- 方法页 ---------- */
   function renderMethod() {
     setTitle("方法");
-    var h = '<div class="wrap"><section class="section"><div class="section-head"><h2>如何推演一家公司的未来</h2><p>我们不做点位预测，而是用下面六步把问题拆开。</p></div><ol class="steps">';
+    var h = '<div class="wrap"><section class="section"><div class="section-head"><h2>如何推演一家公司的未来</h2><p>我们不做点位预测，而是用下面' + "零一二三四五六七八九十".charAt(META.framework.length) + '步把问题拆开。</p></div><ol class="steps">';
     META.framework.forEach(function (f) { h += "<li><div><h3>" + esc(f.q) + "</h3><p>" + esc(f.a) + "</p></div></li>"; });
     h += "</ol></section>";
     h += '<section class="section"><h2>口径与方法</h2><ul class="plain">' + META.method.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></section>";
@@ -496,15 +500,248 @@
     app.innerHTML = h;
   }
 
+  /* ---------- 15 年推演：缓冲垫 ---------- */
+  var OUT = D.outlook, CN = D.china, MINUS = "−";
+  function sgn(v) {
+    var s = Math.abs(v * 100).toFixed(1);
+    return s === "0.0" ? "0.0%" : (v < 0 ? MINUS : "+") + s + "%";
+  }
+  function needGrowth(mcap, thr, g, n) { return Math.pow(thr * Math.pow(1 + g, n) / mcap, 1 / n) - 1; }
+  var TIER_OF = {}; OUT.tiers.forEach(function (t, i) { t.companies.forEach(function (x) { TIER_OF[x.id] = { t: t, i: i, why: x.why }; }); });
+  var TIER_RAMP = ["var(--s5)", "var(--s4)", "var(--s3)", "var(--s2)"];
+  var outl = { g: OUT.default_growth, n: OUT.default_years, group: false };
+  function hbarPath(x0, x1, y, h, r) { // 横向条，只把远离零线的一端做圆角
+    var w = Math.abs(x1 - x0); if (w < 0.5) return "";
+    r = Math.min(r, w, h / 2);
+    if (x1 > x0) return "M" + x0 + "," + y + "H" + (x1 - r) + "Q" + x1 + "," + y + " " + x1 + "," + (y + r) + "V" + (y + h - r) + "Q" + x1 + "," + (y + h) + " " + (x1 - r) + "," + (y + h) + "H" + x0 + "Z";
+    return "M" + x0 + "," + y + "H" + (x1 + r) + "Q" + x1 + "," + y + " " + x1 + "," + (y + r) + "V" + (y + h - r) + "Q" + x1 + "," + (y + h) + " " + (x1 + r) + "," + (y + h) + "H" + x0 + "Z";
+  }
+  function lineSw(color, dash) {
+    return '<svg class="lsw" width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="' + color + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="4 3"' : "") + "/></svg>";
+  }
+  function renderOutlook() {
+    setTitle("15 年推演");
+    var exp = OUT.tiers.reduce(function (s, t) { return s + t.p * t.companies.length; }, 0);
+    var h = '<div class="wrap"><header class="page-head"><h1>' + esc(OUT.title) + "</h1>" + OUT.intro.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</header>";
+    h += '<section class="section"><div class="section-head"><h2>缓冲垫：保住名次至少需要多快的增长</h2><p>拖动滑块，换一个假设看看。</p></div>' +
+      '<div class="controls">' +
+      '<label class="ctl"><span>全球股市名义年增速</span><input type="range" id="ctl-g" min="3" max="9" step="0.5"><output id="out-g"></output></label>' +
+      '<label class="ctl"><span>推演年数</span><input type="range" id="ctl-n" min="10" max="20" step="1"><output id="out-n"></output></label>' +
+      '<button class="linkbtn" id="ctl-reset" type="button">恢复默认</button></div>' +
+      '<p class="thr" id="thr" aria-live="polite"></p>' +
+      '<div class="toolbar"><span class="seg" role="group" aria-label="排列方式"><button data-grp="0">按市值排名</button><button data-grp="1">按四档判断分组</button></span>' +
+      '<span class="legend"><span class="item"><span class="sw" style="background:var(--s4)"></span>市值缩水也能留下</span><span class="item"><span class="sw" style="background:var(--neg)"></span>市值必须增长</span><span class="item">' + lineSw("var(--ink)", true) + "大盘增速</span></span></div>" +
+      '<div class="chart-box cushion" id="cushion"></div>' +
+      '<p class="note">条形是保住前 30 至少需要的年化市值增速。越过虚线，意味着必须跑赢大盘；点击任一行进入公司页面。</p></section>';
+    h += '<section class="section"><div class="section-head"><h2>四档判断</h2><p>缓冲垫只回答「需要多快」，能不能做到，要看商业模式。</p></div>' +
+      '<div class="tally"><p>按四档的概率加总，预计 15 年后约有 <b>' + exp.toFixed(1) + "</b> 家仍在前 30，约占六成。历史参照：</p><ul>" + OUT.history.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="tiers">';
+    OUT.tiers.forEach(function (t, i) {
+      h += '<section class="tier" style="--tier:' + TIER_RAMP[i] + '"><header><h3>' + esc(t.name) + "</h3><span>" + esc(t.prob) + "，" + t.companies.length + " 家</span></header>" +
+        '<p class="desc">' + esc(t.desc) + '</p><ul class="tier-list">';
+      t.companies.slice().sort(function (a, b) { return BY[a.id].rank - BY[b.id].rank; }).forEach(function (x) {
+        var c = BY[x.id];
+        h += '<li><a href="#/c/' + c.id + '">' + esc(short(c)) + '</a><span class="need num" data-need="' + c.id + '"></span><span class="why">' + esc(x.why) + "</span></li>";
+      });
+      h += "</ul></section>";
+    });
+    h += '</div><p class="note">「所需增速」随上方滑块变化；四档判断按默认假设（6%、15 年）给出。</p></section>';
+    h += '<section class="section"><div class="section-head"><h2>谁会补位</h2><p>平均每 15 年，大约一半的席位换人。</p></div><div class="cands">' +
+      OUT.replacements.map(function (r) { return '<div class="cand"><h3>' + esc(r.name) + '</h3><p class="ex">' + esc(r.examples) + "</p><p>" + esc(r.why) + (r.name.indexOf("中国") === 0 ? ' <a href="#/china">看中国 15 强</a>' : "") + "</p></div>"; }).join("") +
+      "</div></section>";
+    h += '<section class="section"><h2>读这一页时请记住</h2><ul class="plain">' + OUT.caveats.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section></div>";
+    app.innerHTML = h;
+    var gi = document.getElementById("ctl-g"), ni = document.getElementById("ctl-n");
+    gi.value = outl.g; ni.value = outl.n;
+    function upd() {
+      outl.g = +gi.value; outl.n = +ni.value;
+      document.getElementById("out-g").textContent = outl.g + "%";
+      document.getElementById("out-n").textContent = outl.n + " 年";
+      var fut = OUT.base_threshold * Math.pow(1 + outl.g / 100, outl.n);
+      document.getElementById("thr").innerHTML = "进入前 30 的门槛：今天约 " + fmtUSD(OUT.base_threshold) + "，" + (2026 + outl.n) + " 年约 <b>" + fmtUSD(fut) + "</b>（" + (fut / OUT.base_threshold).toFixed(1) + " 倍）";
+      app.querySelectorAll("[data-need]").forEach(function (el) {
+        var v = needGrowth(BY[el.getAttribute("data-need")].mcap, OUT.base_threshold, outl.g / 100, outl.n);
+        el.textContent = sgn(v); el.className = "need num " + (v < 0 ? "lo" : "hi");
+      });
+      drawCushion();
+    }
+    gi.addEventListener("input", upd); ni.addEventListener("input", upd);
+    document.getElementById("ctl-reset").addEventListener("click", function () { gi.value = OUT.default_growth; ni.value = OUT.default_years; upd(); });
+    app.querySelectorAll("[data-grp]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-grp") === "1") === outl.group));
+      b.addEventListener("click", function () {
+        outl.group = b.getAttribute("data-grp") === "1";
+        app.querySelectorAll("[data-grp]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        drawCushion();
+      });
+    });
+    upd();
+    redraw = drawCushion;
+  }
+  function drawCushion() {
+    var box = document.getElementById("cushion"); if (!box) return;
+    var W = Math.max(box.clientWidth, 330), mobile = W < 640;
+    var g = outl.g / 100, n = outl.n, thr = OUT.base_threshold;
+    var maxM = Math.max.apply(null, COS.map(function (c) { return c.mcap; }));
+    var DMIN = Math.floor(needGrowth(maxM, thr, 0.03, 10) * 20) / 20, DMAX = Math.ceil(0.09 * 20 + 0.001) / 20;
+    var labelW = mobile ? 66 : 104, tierW = (mobile || outl.group) ? 0 : 96, padL = 44, padR = 44, top = 36;
+    var rowH = mobile ? 21 : 23, barH = 12, headH = 34;
+    var x0 = labelW + padL, x1 = W - tierW - padR;
+    function x(v) { return x0 + (v - DMIN) / (DMAX - DMIN) * (x1 - x0); }
+    var rows = [];
+    if (outl.group) OUT.tiers.forEach(function (t) {
+      rows.push({ head: t });
+      t.companies.slice().sort(function (a, b) { return BY[a.id].rank - BY[b.id].rank; }).forEach(function (xx) { rows.push({ c: BY[xx.id] }); });
+    });
+    else COS.slice().sort(function (a, b) { return a.rank - b.rank; }).forEach(function (c) { rows.push({ c: c }); });
+    var H = top + 6, ys = [];
+    rows.forEach(function (r) { ys.push(H); H += r.head ? headH : rowH; });
+    H += 6;
+    var s = [], ax = [];
+    for (var t = DMIN; t <= DMAX + 1e-9; t += 0.05) {
+      var tx = x(t).toFixed(1), tt = Math.round(t * 100);
+      ax.push(svgEl("line", { x1: tx, x2: tx, y1: top, y2: H - 4 }));
+      ax.push(svgEl("text", { x: tx, y: 12, "text-anchor": "middle" }, (tt > 0 ? "+" : tt < 0 ? MINUS : "") + Math.abs(tt) + "%"));
+    }
+    s.push(svgEl("g", { class: "axis" }, ax.join("")));
+    s.push(svgEl("line", { class: "zero", x1: x(0), x2: x(0), y1: top - 6, y2: H - 4 }));
+    rows.forEach(function (r, i) {
+      var y = ys[i];
+      if (r.head) {
+        s.push(svgEl("line", { class: "gh-rule", x1: 0, x2: W, y1: y + 6, y2: y + 6 }));
+        s.push(svgEl("text", { class: "gh", x: 0, y: y + 26 }, esc(r.head.name) + '<tspan class="gh-p" dx="8">' + esc(r.head.prob) + "</tspan>"));
+        return;
+      }
+      var c = r.c, v = needGrowth(c.mcap, thr, g, n), ti = TIER_OF[c.id];
+      var tipH = esc(c.name) + "　第 " + c.rank + " 名<b>所需年化增速 " + sgn(v) + "</b>今天 " + fmtUSD(c.mcap) + "<br>判断：" + esc(ti.t.name) + "（" + esc(ti.t.prob) + "）<br><span class=\"muted\">" + esc(ti.why) + "</span>";
+      var by = y + (rowH - barH) / 2, g2 = [];
+      g2.push(svgEl("rect", { class: "hit", x: 0, y: y, width: W, height: rowH, rx: 3 }));
+      g2.push(svgEl("text", { class: "nm", x: labelW, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, esc(short(c))));
+      g2.push(svgEl("path", { d: hbarPath(x(0), x(v), by, barH, 4), fill: v < 0 ? "var(--s4)" : "var(--neg)" }));
+      g2.push(svgEl("text", { class: "v num", x: v < 0 ? x(v) - 5 : x(Math.max(v, 0)) + 5, y: y + rowH / 2 + 4, "text-anchor": v < 0 ? "end" : "start" }, sgn(v)));
+      if (tierW) g2.push(svgEl("text", { class: "tier-t", x: W - tierW + 12, y: y + rowH / 2 + 4 }, esc(ti.t.name)));
+      s.push(svgEl("g", { class: "row", tabindex: "0", role: "link", "data-go": c.id, "data-tip": tipH, "aria-label": c.name + " 所需年化增速 " + sgn(v) + "，" + ti.t.name }, g2.join("")));
+    });
+    var gx = x(g).toFixed(1);
+    s.push(svgEl("line", { class: "gline", x1: gx, x2: gx, y1: top - 10, y2: H - 4 }));
+    s.push(svgEl("text", { class: "glabel", x: gx, y: 28, "text-anchor": "middle" }, "大盘 " + outl.g + "%"));
+    if (tierW) s.push(svgEl("text", { class: "tier-h", x: W - tierW + 12, y: 28 }, "判断"));
+    box.innerHTML = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "三十家公司保住前 30 所需的年化市值增速" }, s.join(""));
+    bindTips(box); wireGo(box);
+  }
+
+  /* ---------- 中国 15 强 ---------- */
+  var VERD = { stay: "大概率留下", coin: "五五开", exit: "偏向退出", "new": "新进入" };
+  var VCOL = { stay: "var(--sec-1)", coin: "var(--sec-2)", exit: "var(--ink-3)", "new": "var(--sec-3)" };
+  function cnSec(s) { return "var(--sec-" + (CN.sectors.indexOf(s) + 1) + ")"; }
+  function renderChina() {
+    setTitle("中国 15 强");
+    var g = CN.default_growth / 100, n = CN.default_years, thr = CN.current[CN.current.length - 1].mcap;
+    var fut = thr * Math.pow(1 + g, n), maxM = CN.current[0].mcap;
+    var cnt = { stay: 0, coin: 0, exit: 0 }; CN.current.forEach(function (c) { cnt[c.verdict]++; });
+    var curIds = {}; CN.current.forEach(function (c) { curIds[c.id] = 1; });
+    var newN = CN.forecast.filter(function (f) { return !curIds[f.id]; }).length;
+    var h = '<div class="wrap"><header class="page-head"><h1>' + esc(CN.title) + "</h1><p>" + esc(CN.rule) + "</p></header>";
+    h += '<section class="section"><div class="section-head"><h2>从 2026 到 2041</h2><p>左边是今天的 15 强，右边是推测的 15 年后。</p></div>' +
+      '<div class="legend slope-legend">' +
+      '<span class="item">' + lineSw(VCOL.stay) + "大概率留下</span>" +
+      '<span class="item">' + lineSw(VCOL.coin, true) + "五五开</span>" +
+      '<span class="item">' + lineSw(VCOL.exit) + "偏向退出</span>" +
+      '<span class="item">' + lineSw(VCOL["new"]) + "新进入</span></div>" +
+      '<div class="chart-box slope" id="slope"></div>' +
+      '<p class="lede-s">今天的 15 家里，' + cnt.stay + " 家大概率留下、" + cnt.coin + " 家五五开、" + cnt.exit + " 家偏向退出；15 年后的名单里预计有 " + newN + " 张新面孔。五五开的公司都暂时放进了预测名单，因为候补者更不确定，实际上大概只有两三家能留下。</p>" +
+      '<p class="note">悬停或点按任意公司，查看判断理由。</p></section>';
+    h += '<section class="section"><div class="section-head"><h2>今天的 15 强</h2><p>第 15 名约 ' + fmtUSD(thr) + "；按中国股市名义年增 " + CN.default_growth + "% 估算，" + (2026 + n) + " 年门槛约 " + fmtUSD(fut) + "。</p></div>" +
+      '<ol class="cn-list"><li class="cn-head" aria-hidden="true"><span>排名</span><span>公司</span><span class="hide-m">行业</span><span>市值 / 估值</span><span class="r">所需增速</span><span>判断</span></li>';
+    CN.current.forEach(function (c, i) {
+      var v = needGrowth(c.mcap, thr, g, n), w = Math.max(2, c.mcap / maxM * 100);
+      h += '<li class="cn-row"><span class="rank">' + (i + 1) + "</span>" +
+        '<div class="nm"><b>' + esc(c.name) + "</b>" + (c.est ? '<span class="tag-private">估算</span>' : "") + '<small>' + esc(c.model) + (c.merged ? "；合并了" + esc(c.merged) : "") + "</small></div>" +
+        '<span class="sec hide-m"><i class="dot" style="background:' + cnSec(c.sector) + '"></i>' + esc(c.sector) + "</span>" +
+        '<span class="mc"><span class="num nw">' + fmtUSD(c.mcap) + '</span><span class="bar' + (c.est ? " est" : "") + '" style="width:' + w.toFixed(0) + '%"></span></span>' +
+        '<span class="need num ' + (v < 0 ? "lo" : "hi") + '">' + sgn(v) + "</span>" +
+        '<span class="vd"><i style="background:' + VCOL[c.verdict] + '"></i>' + VERD[c.verdict] + "</span>" +
+        '<p class="why">' + esc(c.why) + (c.note ? '<span class="src">' + esc(c.note) + "</span>" : "") + "</p></li>";
+    });
+    h += '</ol><p class="note">「所需增速」指保住前 15 至少需要的年化市值增速，算法与 <a href="#/outlook">15 年推演</a> 页相同。斜纹条表示未上市公司的估算值。</p>' +
+      '<p class="note">排在 15 名之后：' + CN.next.map(function (x) { return esc(x.name) + "（" + fmtUSD(x.mcap) + "）"; }).join("、") + "。" + esc(CN.next_note) + "</p></section>";
+    h += '<section class="section"><div class="section-head"><h2>可能新进入的公司</h2><p>按把握从高到低排列。</p></div><div class="cands">' +
+      CN.entrants.map(function (e) {
+        return '<div class="cand new"><h3>' + esc(e.name) + '</h3><p class="ex">把握：' + esc(e.conf) + (e.mcap ? "　今天约 " + fmtUSD(e.mcap) : "") + "</p><p>" + esc(e.why) + "</p></div>";
+      }).join("") + '</div><p class="note">' + esc(CN.others) + "</p></section>";
+    h += '<section class="section"><div class="section-head"><h2>背后的四个结构性力量</h2></div><div class="drivers">' +
+      CN.drivers.map(function (d) { return "<div><h3>" + esc(d.t) + "</h3><p>" + esc(d.d) + "</p></div>"; }).join("") + "</div></section>";
+    h += '<section class="section"><h2>读这一页时请记住</h2><ul class="plain">' + CN.caveats.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section></div>";
+    app.innerHTML = h;
+    drawSlope();
+    redraw = drawSlope;
+  }
+  function drawSlope() {
+    var box = document.getElementById("slope"); if (!box) return;
+    var W = Math.max(box.clientWidth, 330), mobile = W < 640;
+    var leftW = mobile ? 74 : 150, rightW = mobile ? 142 : 220, top = 34, rowH = mobile ? 26 : 30, bottom = mobile ? 58 : 66;
+    var xl = leftW + 10, xr = W - rightW - 10, span = xr - xl;
+    var H = top + 15 * rowH + bottom;
+    function yr(i) { return top + i * rowH + rowH / 2; }
+    var ySink = H - 26, sinkX = xl + span * 0.3, srcX = xl + span * 0.7;
+    var fIdx = {}; CN.forecast.forEach(function (f, j) { fIdx[f.id] = j; });
+    var NEW = {}; CN.entrants.forEach(function (e) { NEW[e.id] = e; });
+    var items = [];
+    CN.current.forEach(function (c, i) { items.push({ id: c.id, name: c.name, i: i, j: fIdx[c.id], v: c.verdict, why: c.why, mcap: c.mcap, est: c.est }); });
+    CN.forecast.forEach(function (f, j) { if (NEW[f.id]) items.push({ id: f.id, name: f.name, i: null, j: j, v: "new", why: NEW[f.id].why, conf: NEW[f.id].conf }); });
+    var fNames = {}; CN.forecast.forEach(function (f) { fNames[f.id] = (mobile && f.short) || f.name; });
+    var s = [];
+    s.push(svgEl("text", { class: "colh", x: xl, y: 16, "text-anchor": "end" }, "2026 年"));
+    s.push(svgEl("text", { class: "colh", x: xr, y: 16 }, "2041 年（推测）"));
+    var order = { exit: 0, "new": 1, coin: 2, stay: 3 };
+    items.sort(function (a, b) { return order[a.v] - order[b.v]; });
+    items.forEach(function (it) {
+      var col = VCOL[it.v], d, parts = [];
+      var yL = it.i != null ? yr(it.i) : null, yR = it.j != null ? yr(it.j) : null;
+      if (it.v === "exit") d = "M" + xl + "," + yL + "C" + (xl + (sinkX - xl) * 0.7) + "," + yL + " " + sinkX + "," + (yL + (ySink - yL) * 0.35) + " " + sinkX + "," + ySink;
+      else if (it.v === "new") d = "M" + srcX + "," + ySink + "C" + srcX + "," + (yR + (ySink - yR) * 0.35) + " " + (srcX + (xr - srcX) * 0.3) + "," + yR + " " + xr + "," + yR;
+      else { var m = (xl + xr) / 2; d = "M" + xl + "," + yL + "C" + m + "," + yL + " " + m + "," + yR + " " + xr + "," + yR; }
+      parts.push(svgEl("path", { class: "ln", d: d, stroke: col, "stroke-dasharray": it.v === "coin" ? "5 4" : null }));
+      parts.push(svgEl("path", { class: "hit", d: d }));
+      if (yL != null) {
+        parts.push(svgEl("circle", { cx: xl, cy: yL, r: 4, fill: col, class: "node" }));
+        parts.push(svgEl("text", { class: "lab" + (it.v === "exit" ? " dim" : ""), x: xl - 10, y: yL + 4.5, "text-anchor": "end" }, '<tspan class="rk">' + (it.i + 1) + "</tspan> " + esc(it.name)));
+      }
+      if (yR != null) {
+        parts.push(svgEl("circle", { cx: xr, cy: yR, r: 4, fill: col, class: "node" }));
+        parts.push(svgEl("text", { class: "lab", x: xr + 10, y: yR + 4.5 }, '<tspan class="rk">' + (it.j + 1) + "</tspan> " + esc(fNames[it.id])));
+      }
+      var tipH = esc(it.name) + (it.i != null ? "　今天第 " + (it.i + 1) + " 名" : "") + (it.j != null ? "　推测 2041 年第 " + (it.j + 1) + " 名" : "") +
+        "<b>" + VERD[it.v] + (it.conf ? "（把握：" + esc(it.conf) + "）" : "") + "</b>" + (it.mcap ? "今天 " + fmtUSD(it.mcap) + (it.est ? "（估算）" : "") + "<br>" : "") + '<span class="muted">' + esc(it.why) + "</span>";
+      s.push(svgEl("g", { class: "flow", tabindex: "0", "data-tip": tipH, "aria-label": it.name + "：" + VERD[it.v] }, parts.join("")));
+    });
+    s.push(svgEl("circle", { class: "sinkdot", cx: sinkX, cy: ySink, r: 3.5 }));
+    s.push(svgEl("circle", { class: "sinkdot", cx: srcX, cy: ySink, r: 3.5 }));
+    s.push(svgEl("text", { class: "sink", x: sinkX, y: ySink + 20, "text-anchor": "middle" }, "退出前 15"));
+    s.push(svgEl("text", { class: "sink", x: srcX, y: ySink + 20, "text-anchor": "middle" }, "新进入"));
+    box.innerHTML = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "中国 15 强从 2026 年到 2041 年的推测变化" }, s.join(""));
+    var svg = box.querySelector("svg");
+    box.querySelectorAll(".flow").forEach(function (g) {
+      g.addEventListener("mouseenter", function () { svg.classList.add("focus"); g.classList.add("on"); });
+      g.addEventListener("mouseleave", function () { svg.classList.remove("focus"); g.classList.remove("on"); });
+      g.addEventListener("focus", function () { svg.classList.add("focus"); g.classList.add("on"); });
+      g.addEventListener("blur", function () { svg.classList.remove("focus"); g.classList.remove("on"); });
+    });
+    bindTips(box);
+  }
+
   /* ---------- 路由 ---------- */
   function route() {
     hideTip();
     var parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean);
     var page = "home";
+    redraw = null;
     if (parts[0] === "c" && BY[parts[1]]) { page = "company"; renderCompany(BY[parts[1]]); }
     else if (parts[0] === "patterns") { page = "patterns"; renderPatterns(parts[1]); }
+    else if (parts[0] === "outlook") { page = "outlook"; renderOutlook(); }
+    else if (parts[0] === "china") { page = "china"; renderChina(); }
     else if (parts[0] === "method") { page = "method"; renderMethod(); }
-    else renderHome();
+    else { renderHome(); redraw = drawStrata; }
     document.querySelectorAll(".nav a").forEach(function (a) {
       var p = a.getAttribute("data-page");
       if (p === page || (p === "home" && page === "company")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -513,6 +750,11 @@
     app.focus({ preventScroll: true });
   }
   window.addEventListener("hashchange", route);
-  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(drawStrata, 150); });
+  var rz, lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return; // 手机滚动时地址栏伸缩只改变高度，不重绘
+    lastW = window.innerWidth;
+    clearTimeout(rz); rz = setTimeout(function () { if (redraw) redraw(); }, 150);
+  });
   route();
 })();

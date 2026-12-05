@@ -60,5 +60,7 @@
 
 ## 其他数据文件
 
-- `data/patterns.json`：13 条商业模式变迁规律（机制、早期信号、启示）。
+- `data/patterns.json`：14 条商业模式变迁规律（机制、早期信号、启示）。
+- `data/outlook.json`：15 年推演页。`base_threshold` 是今天第 30 名的市值（十亿美元），`default_growth`、`default_years` 是滑块默认值；`tiers` 的四档必须恰好覆盖三十家公司（`build.py` 会检查），`p` 是该档留下的概率，用于加总预期留下的家数。
+- `data/china.json`：中国 15 强页。`current` 是今天的 15 家（`verdict` 为 `stay` / `coin` / `exit`，`est` 表示估算值）；`entrants` 是新进入候选；`forecast` 是 15 年后的名单，只能引用 `current` 或 `entrants` 里的 `id`，可用 `short` 给手机屏幕提供短名。
 - `data/meta.json`：快照日期、行业与护城河分类、排名与去重口径、边界公司、历史排名对照、推演框架。
